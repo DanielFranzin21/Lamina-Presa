@@ -1,0 +1,66 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "camp": {
+      "$c": {
+        "gm": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.token.firebase.sign_in_provider != 'anonymous' && (!data.exists() || data.val() === auth.uid)",
+          ".validate": "newData.isString()"
+        },
+        "secret": {
+          ".read": "auth != null && root.child('camp/'+$c+'/gm').val() === auth.uid",
+          ".write": "auth != null && root.child('camp/'+$c+'/gm').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "nome": {
+          ".read": "auth != null && (root.child('camp/'+$c+'/gm').val() === auth.uid || root.child('camp/'+$c+'/mem/'+auth.uid).exists())",
+          ".write": "auth != null && root.child('camp/'+$c+'/gm').val() === auth.uid",
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "mem": {
+          "$u": {
+            ".read": "auth != null && (auth.uid === $u || root.child('camp/'+$c+'/gm').val() === auth.uid)",
+            ".write": "auth != null && ((auth.uid === $u && root.child('camp/'+$c+'/gm').exists() && newData.val() === root.child('camp/'+$c+'/secret').val()) || root.child('camp/'+$c+'/gm').val() === auth.uid)"
+          }
+        },
+        "sum": {
+          ".read": "auth != null && (root.child('camp/'+$c+'/gm').val() === auth.uid || root.child('camp/'+$c+'/mem/'+auth.uid).exists())",
+          "$s": {
+            ".write": "auth != null && (root.child('camp/'+$c+'/gm').val() === auth.uid || (root.child('camp/'+$c+'/mem/'+auth.uid).exists() && (!data.exists() || data.child('o').val() === auth.uid) && (!newData.exists() || newData.child('o').val() === auth.uid)))",
+            ".validate": "!newData.exists() || (newData.hasChildren(['o','n']) && newData.child('n').isString() && newData.child('n').val().length <= 80)"
+          }
+        },
+        "data": {
+          "$s": {
+            ".read": "auth != null && (root.child('camp/'+$c+'/gm').val() === auth.uid || data.child('o').val() === auth.uid)",
+            ".write": "auth != null && ((root.child('camp/'+$c+'/mem/'+auth.uid).exists() && (!data.exists() || data.child('o').val() === auth.uid) && (!newData.exists() || newData.child('o').val() === auth.uid)) || (root.child('camp/'+$c+'/gm').val() === auth.uid && !newData.exists()))",
+            ".validate": "!newData.exists() || (newData.child('d').isString() && newData.child('d').val().length < 150000)"
+          }
+        },
+        "cmd": {
+          "$s": {
+            ".read": "auth != null && (root.child('camp/'+$c+'/gm').val() === auth.uid || root.child('camp/'+$c+'/sum/'+$s+'/o').val() === auth.uid)",
+            "$k": {
+              ".write": "auth != null && (root.child('camp/'+$c+'/gm').val() === auth.uid || (root.child('camp/'+$c+'/sum/'+$s+'/o').val() === auth.uid && !newData.exists()) || (root.child('camp/'+$c+'/mem/'+auth.uid).exists() && newData.child('t').val() === 'socorro'))",
+              ".validate": "!newData.exists() || (newData.hasChildren(['t','from']) && newData.child('from').val() === auth.uid)"
+            }
+          }
+        },
+        "log": {
+          ".read": "auth != null && (root.child('camp/'+$c+'/gm').val() === auth.uid || root.child('camp/'+$c+'/mem/'+auth.uid).exists())",
+          ".indexOn": ["ts"],
+          "$k": {
+            ".write": "auth != null && (root.child('camp/'+$c+'/gm').val() === auth.uid || root.child('camp/'+$c+'/mem/'+auth.uid).exists())",
+            ".validate": "newData.child('txt').isString() && newData.child('txt').val().length <= 500"
+          }
+        },
+        "cb": {
+          ".read": "auth != null && (root.child('camp/'+$c+'/gm').val() === auth.uid || root.child('camp/'+$c+'/mem/'+auth.uid).exists())",
+          ".write": "auth != null && root.child('camp/'+$c+'/gm').val() === auth.uid"
+        }
+      }
+    }
+  }
+}
