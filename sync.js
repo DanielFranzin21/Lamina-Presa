@@ -2,7 +2,7 @@
 //  - "fb": Firebase Realtime Database (mesa online, GitHub Pages).
 //  - "local": BroadcastChannel + localStorage (testes e mesa no mesmo aparelho/navegador).
 // O Firebase só é baixado quando o usuário conecta; offline a ficha não depende dele.
-import {FIREBASE_CONFIG} from "../firebase-config.js";
+import {FIREBASE_CONFIG} from "./firebase-config.js";
 const V="10.12.5",CDN=`https://www.gstatic.com/firebasejs/${V}/`;
 export const fbOk=()=>!!(FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.databaseURL);
 export const codigo=()=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s};
