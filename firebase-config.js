@@ -9,4 +9,10 @@
 //   projectId: "meu-projeto",
 //   appId: "1:123:web:abc"
 // };
-export const FIREBASE_CONFIG = null;
+export const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDv0rL-2VZdRzEm-VpBbmxcgwBdXAY2Iik",
+  authDomain: "lamina-e-presa.firebaseapp.com",
+  databaseURL: "https://lamina-e-presa-default-rtdb.firebaseio.com",
+  projectId: "lamina-e-presa",
+  appId: "1:854108870233:web:b6c80782fb05e448cec348"
+};
